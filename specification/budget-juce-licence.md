@@ -30,7 +30,7 @@ Deux voies gratuites sont possibles :
 - **AGPLv3** : l’application est publiée en logiciel libre, avec ses sources. C’est cohérent avec un dépôt GitHub.
 - **Licence JUCE Starter** : gratuite jusqu’à 20 000 $ de revenus ou financements annuels. Les dons et le sponsoring comptent, et pour une entité juridique la limite porte sur tous ses revenus ([source](https://forum.juce.com/t/amendments-to-the-juce-end-user-licence-agreement-for-juce-8/61265)). Cela compte si une association publie l’application.
 
-Choix proposé : l’AGPLv3. À revoir avant une éventuelle publication sur l’App Store d’Apple, dont les conditions s’accordent mal avec ce type de licence.
+Choix retenu : l’AGPLv3. À revoir avant une éventuelle publication sur l’App Store d’Apple, dont les conditions s’accordent mal avec ce type de licence.
 
 ## Spécifications à rédiger
 

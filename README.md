@@ -15,3 +15,7 @@ Instrument de musique assisté par ordinateur, dans la lignée d'[Expresseur](ht
 | `maquette/sources/` | Sources de la maquette (format Claude Design ; ne s'ouvrent pas seules dans un navigateur) |
 
 Les spécifications sont une copie datée du 30 décembre 2026.
+
+## Licence
+
+Logiciel libre sous [AGPLv3](LICENSE).

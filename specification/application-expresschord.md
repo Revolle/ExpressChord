@@ -6,6 +6,8 @@ L’application est multi-plateforme PC/Mac/Android/IOS.
 
 Juce est utilisé comme IDE pour coder, et compiler pour chaque plateforme cible.
 
+Licence : AGPLv3. L’application est un logiciel libre, gratuit et non commercial, dont les sources sont publiées sur GitHub. À revoir avant une éventuelle publication sur l’App Store d’Apple.
+
 2- Description globale
 
 L’application a 3 volets qui seront décrits en détail chacun dans un Tab du document  :
