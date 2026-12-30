@@ -11,6 +11,7 @@ Instrument de musique assisté par ordinateur, dans la lignée d'[Expresseur](ht
 |---|---|
 | `specification/` | Spécifications de l'application, de l'ExpressString, budget et licence |
 | `exemples-json/` | Paramètres, bibliothèque d'accords, chanson, libellés de l'interface |
+| `demo/` | Page web de démonstration (`index.html`, sans MIDI ni son) |
 | `maquette/captures/` | Images des écrans (maquette non fonctionnelle, mode sombre) |
 | `maquette/sources/` | Sources de la maquette (format Claude Design ; ne s'ouvrent pas seules dans un navigateur) |
 
