@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Modifier un nœud</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button,input{font-family:inherit}
+.f{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #8ab4e8;background:#171b22;color:#8ab4e8;font-weight:600;font-size:14px}
+.p{background:#1f4e86;color:#fff}
+.l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#939eac}
+.i{height:44px;box-sizing:border-box;border:1px solid #3a424e;border-radius:10px;padding:0 12px;font-size:16px;background:#171b22;color:#c9d1dc;width:100%;text-align:left}
+.sw{width:44px;height:44px;border-radius:12px;border:3px solid transparent}
+.card{background:#171b22;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.g{min-height:44px;padding:0;border-radius:8px;border:1px solid #3a424e;background:#222933;color:#c9d1dc;font-size:13px}
+.on{background:#22344c;border-color:#8ab4e8;color:#fff;font-weight:700}
+.x{width:44px;height:44px;border-radius:8px;border:1px solid #3a424e;background:#222933;color:#c9d1dc;font-size:16px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 10px 16px; display: flex; flex-direction: column; gap: 12px; background: #0d1015; color: #c9d1dc; font-family: system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button type="button" class="f" onClick="{{ close }}">Annuler</button>
+<h1 style="margin: 0; font-size: 18px">Nœud {{ name }}</h1>
+<button type="button" class="f p" onClick="{{ close }}">Valider</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div class="l">Accord<button type="button" class="i">{{ name }} ▾</button></div>
+<label class="l">Texte (10 max.)<input class="i" maxLength="10" value="{{ label }}" readOnly="{{ true }}"></label>
+</div>
+<div class="l">Couleur du nœud
+<div style="display: flex; gap: 12px">
+<button type="button" class="sw" aria-label="Bleu" style="background: #4A90D9; border-color: #fff"></button>
+<button type="button" class="sw" aria-label="Orange" style="background: #E8923A"></button>
+<button type="button" class="sw" aria-label="Gris" style="background: #7B7B7B"></button>
+<button type="button" class="sw" aria-label="Vert" style="background: #3f9d63"></button>
+</div>
+</div>
+<h2 style="margin: 4px 0 0; font-size: 15px">Arcs sortants et position du suivant</h2>
+<div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 17px; font-weight: 700">→ {{ t1 }}</div><button type="button" class="x" aria-label="Supprimer l'arc 1">✕</button></div>
+<div class="seg" role="group" aria-label="Position du nœud suivant 1"><button type="button" class="{{ c10 }}" onClick="{{ s10 }}">Dessus</button><button type="button" class="{{ c11 }}" onClick="{{ s11 }}">Dessous</button><button type="button" class="{{ c12 }}" onClick="{{ s12 }}">Gauche</button><button type="button" class="{{ c13 }}" onClick="{{ s13 }}">Droite</button></div>
+</div>
+<sc-if value="{{ second }}"><div class="card">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 17px; font-weight: 700">→ {{ t2 }}</div><button type="button" class="x" aria-label="Supprimer l'arc 2">✕</button></div>
+<div class="seg" role="group" aria-label="Position du nœud suivant 2"><button type="button" class="{{ c20 }}" onClick="{{ s20 }}">Dessus</button><button type="button" class="{{ c21 }}" onClick="{{ s21 }}">Dessous</button><button type="button" class="{{ c22 }}" onClick="{{ s22 }}">Gauche</button><button type="button" class="{{ c23 }}" onClick="{{ s23 }}">Droite</button></div>
+</div></sc-if>
+<button type="button" class="f">+ Arc vers un nouveau nœud</button>
+<button type="button" class="f">+ Arc vers un nœud existant</button>
+<div style="font-size: 12px; color: #939eac">La position ne sert qu'à l'affichage « à l'identique ».</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"node":{"editor":null},"close":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { a: null, b: null };
+renderVals() {
+const all = { C: ['Do', 'couplet', 'Fa', 3], F: ['Fa', '', 'Sol', 1], G: ['Sol', '', 'Do · couplet', 2], Am: ['La m', 'refrain', 'Fa', 0] };
+const id = this.props.node || 'G';
+const two = { C: null, F: null, G: ['La m · refrain', 3], Am: null }[id];
+const a = this.state.a === null ? all[id][3] : this.state.a;
+const b = this.state.b === null ? (two ? two[1] : 3) : this.state.b;
+const out = { name: all[id][0], label: all[id][1], t1: all[id][2], t2: two ? two[0] : 'La m · refrain', second: !!two, close: this.props.close || (() => {}) };
+for (let k = 0; k < 4; k++) {
+out['c1' + k] = k === a ? 'g on' : 'g'; out['c2' + k] = k === b ? 'g on' : 'g';
+out['s1' + k] = () => this.setState({ a: k }); out['s2' + k] = () => this.setState({ b: k });
+}
+return out;
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "format": "expresschord-song",
+  "version": 1,
+  "title": "Exemple couplet - refrain en Do",
+  "key": "C",
+  "startNode": "verse-1",
+  "chords": [
+    {
+      "name": "C",
+      "translations": {
+        "fr": "Do"
+      },
+      "fontColor": "#FFFFFF",
+      "variants": [
+        {
+          "pull": [[48], [55], [60], [64], [67]],
+          "push": [[48], [55], [60], [64], [67]],
+          "strike": [[48], [55], [60], [64], [67]]
+        }
+      ]
+    },
+    {
+      "name": "F",
+      "translations": {
+        "fr": "Fa"
+      },
+      "fontColor": "#FFFFFF",
+      "variants": [
+        {
+          "pull": [[41, 53], [57], [60], [65], [69]],
+          "push": [[41, 53], [57], [60], [65], [69]],
+          "strike": [[41, 53], [57], [60], [65], [69]]
+        }
+      ]
+    },
+    {
+      "name": "G",
+      "translations": {
+        "fr": "Sol"
+      },
+      "fontColor": "#FFFFFF",
+      "variants": [
+        {
+          "pull": [[43], [50], [55], [59], [62]],
+          "push": [[43], [50], [55], [59], [62]],
+          "strike": [[43], [50], [55], [59], [62]]
+        }
+      ]
+    },
+    {
+      "name": "Am",
+      "translations": {
+        "fr": "La m"
+      },
+      "fontColor": "#FFFFFF",
+      "variants": [
+        {
+          "pull": [[45], [52], [57], [60], [64]],
+          "push": [[45], [52], [57], [60], [64]],
+          "strike": [[45], [52], [57], [60], [64]]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "verse-1",
+      "label": "couplet",
+      "chord": "C",
+      "x": 0,
+      "y": 0,
+      "color": "#4A90D9"
+    },
+    {
+      "id": "verse-2",
+      "chord": "F",
+      "x": 200,
+      "y": -120,
+      "color": "#4A90D9"
+    },
+    {
+      "id": "verse-3",
+      "chord": "G",
+      "x": 200,
+      "y": 120,
+      "color": "#4A90D9"
+    },
+    {
+      "id": "chorus-1",
+      "label": "refrain",
+      "chord": "Am",
+      "x": 450,
+      "y": 120,
+      "color": "#E8923A"
+    },
+    {
+      "id": "chorus-2",
+      "chord": "F",
+      "x": 450,
+      "y": -120,
+      "color": "#E8923A"
+    }
+  ],
+  "arcs": [
+    {
+      "from": "verse-1",
+      "to": "verse-2",
+      "color": "#4A90D9"
+    },
+    {
+      "from": "verse-2",
+      "to": "verse-3",
+      "color": "#4A90D9"
+    },
+    {
+      "from": "verse-3",
+      "to": "verse-1",
+      "color": "#4A90D9"
+    },
+    {
+      "from": "chorus-1",
+      "to": "chorus-2",
+      "color": "#E8923A"
+    },
+    {
+      "from": "chorus-2",
+      "to": "chorus-1",
+      "color": "#E8923A"
+    },
+    {
+      "from": "verse-3",
+      "to": "chorus-1",
+      "color": "#7B7B7B"
+    },
+    {
+      "from": "chorus-2",
+      "to": "verse-1",
+      "color": "#7B7B7B"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bibliothèque d'accords</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.app{--bg:#eef1f5;--card:#fff;--fg:#18202b;--mut:#55606e;--acc:#1f4e86;--line:#eceff3;--sel:#dbe8f8;--pad:#d5dee9;--knob:#33465f;--off:#d7dbe0;--offfg:#4a525d}
+.app.dark{--bg:#0d1015;--card:#171b22;--fg:#c9d1dc;--mut:#939eac;--acc:#8ab4e8;--line:#262c35;--sel:#22344c;--pad:#222933;--knob:#5b6f8c;--off:#343a43;--offfg:#b4bcc7}
+.f{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-weight:600;font-size:13px}
+body{margin:0}
+a{color:var(--acc)}a:hover{color:var(--acc)}
+.c{width:100%;box-sizing:border-box;border:0;text-align:left;font-family:inherit;color:var(--fg);font-weight:400;display:flex;gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:12px}
+.d{flex:none;width:56px;height:56px;border-radius:28px;background:#33465f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
+.n{font-size:14px;line-height:1.5}
+.s{font-size:12px;color:var(--mut)}
+button{min-height:44px;border-radius:10px;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-weight:600;font-size:14px}
+</style>
+</helmet>
+<div class="{{ cls }}" style="position: relative; width: 390px; height: 844px; display: flex; flex-direction: column; background:var(--bg); color: var(--fg); font-family: system-ui, sans-serif">
+<div style="flex: 1; min-height: 0; padding: 0 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px"><div><h1 style="margin: 0; font-size: 24px">Bibliothèque</h1><div class="s">Double-clic pour modifier</div></div><div style="display: flex; gap: 6px"><button type="button" class="f">Ouvrir</button><button type="button" class="f">Enregistrer</button></div></div>
+<input aria-label="Rechercher un accord" placeholder="Rechercher un accord" style="height: 44px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font-size: 15px; background: var(--card); color: var(--fg)">
+<button type="button" class="c" onDoubleClick="{{ editC }}"><div class="d">Do</div><div class="n"><b>C</b> · 1 variante<br>Do Mi Sol Do Mi<div class="s">tiré, poussé, frappé identiques</div></div></button>
+<button type="button" class="c" onDoubleClick="{{ editF }}" style="box-shadow: inset 0 0 0 3px var(--acc)"><div class="d">Fa</div><div class="n"><b>F</b> · 1 variante<br>Fa+Fa La Do Fa La<div class="s">tiré, poussé, frappé identiques</div></div></button>
+<button type="button" class="c" onDoubleClick="{{ editG }}"><div class="d">Sol</div><div class="n"><b>G</b> · 1 variante<br>Sol Ré Sol Si Ré<div class="s">tiré, poussé, frappé identiques</div></div></button>
+<button type="button" class="c" onDoubleClick="{{ editAm }}"><div class="d">La m</div><div class="n"><b>Am</b> · 1 variante<br>La Mi La Do Mi<div class="s">tiré, poussé, frappé identiques</div></div></button>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<button type="button" style="padding: 0; background: #1f4e86; color: #fff">Ajouter</button>
+<button type="button" style="padding: 0">Supprimer</button>
+<button type="button" style="padding: 0">Monter</button>
+<button type="button" style="padding: 0">Descendre</button>
+</div>
+</div>
+<nav style="display: flex; height: 64px; background:var(--card); border-top: 1px solid var(--line); font-size: 14px">
+<a href="{{ p }}" style="flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none">Paramètres</a>
+<a href="{{ b }}" style="flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; background: var(--sel); font-weight: 700">Bibliothèque</a>
+<a href="{{ j }}" style="flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none">Jeu</a>
+</nav>
+<sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px"><dc-import name="Accord" chord="{{ chord }}" close="{{ close }}" hint-size="390px,844px"></dc-import></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const chord = (this.state && this.state.chord) || '';
+const open = (c) => () => this.setState({ chord: c });
+return { editing: !!chord, chord, close: open(''), editC: open('C'), editF: open('F'), editG: open('G'), editAm: open('Am'), cls: 'app dark', themeName: 'Sombre', p: 'Main.dc.html', b: 'Bibliotheque.dc.html', j: 'Jeu.dc.html' };
+}
+}
+</script>
+</body>
+</html>

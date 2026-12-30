@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Modifier un accord</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+button,input{font-family:inherit}
+.f{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #8ab4e8;background:#171b22;color:#8ab4e8;font-weight:600;font-size:14px}
+.l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#939eac}
+.i{height:44px;box-sizing:border-box;border:1px solid #3a424e;border-radius:10px;padding:0 12px;font-size:16px;background:#171b22;color:#c9d1dc;width:100%}
+.sw{width:44px;height:44px;border-radius:22px;border:3px solid transparent}
+.t{width:358px;border-collapse:separate;border-spacing:0;overflow:clip;background:#171b22;border-radius:12px}
+.t th{font-size:13px;color:#939eac;font-weight:600;padding:8px 2px;text-align:center}
+.t td{padding:4px 3px;text-align:center}
+.k{min-height:44px;padding:0 4px;border-radius:8px;border:1px solid #3a424e;background:#222933;color:#c9d1dc;font-size:14px;text-align:left}
+.on{background:#22344c;border-color:#8ab4e8;color:#fff;font-weight:700}
+.nb{padding:2px;line-height:1.2;width:100%;min-height:44px;border-radius:8px;border:1px solid #3a424e;background:#222933;color:#c9d1dc;font-size:15px;font-weight:600}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 10px 16px; display: flex; flex-direction: column; gap: 14px; background: #0d1015; color: #c9d1dc; font-family: system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button type="button" class="f" onClick="{{ close }}">Annuler</button>
+<h1 style="margin: 0; font-size: 18px">Accord {{ name }}</h1>
+<button type="button" class="f" onClick="{{ close }}" style="background: #1f4e86; color: #fff">Valider</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label class="l">Nom unique<input class="i" value="{{ id }}" readOnly="{{ true }}"></label>
+<label class="l">Nom en français<input class="i" value="{{ name }}" readOnly="{{ true }}"></label>
+</div>
+<div class="l">Couleur du nom
+<div style="display: flex; gap: 12px">
+<button type="button" class="sw" aria-label="Blanc, sélectionné" style="background: #fff; border-color: #8ab4e8"></button>
+<button type="button" class="sw" aria-label="Noir" style="background: #000; border-color: #3a424e"></button>
+<button type="button" class="sw" aria-label="Jaune" style="background: #f2d14b"></button>
+<button type="button" class="sw" aria-label="Vert" style="background: #7bd88f"></button>
+</div>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" class="f" style="background: #22344c">Variante 1</button>
+<button type="button" class="f">+ Variante 2</button>
+</div>
+<table class="t">
+<thead><tr><th scope="col" style="width: 16%">Corde</th><th scope="col" style="width: 28%">Tiré</th><th scope="col" style="width: 28%">Poussé</th><th scope="col" style="width: 28%">Frappé</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><button type="button" class="nb" aria-label="Corde 1, tiré" onClick="{{ o00 }}">{{ v00 }}</button></td><td><button type="button" class="nb" aria-label="Corde 1, poussé" onClick="{{ o01 }}">{{ v01 }}</button></td><td><button type="button" class="nb" aria-label="Corde 1, frappé" onClick="{{ o02 }}">{{ v02 }}</button></td></tr>
+<tr><th scope="row">2</th><td><button type="button" class="nb" aria-label="Corde 2, tiré" onClick="{{ o10 }}">{{ v10 }}</button></td><td><button type="button" class="nb" aria-label="Corde 2, poussé" onClick="{{ o11 }}">{{ v11 }}</button></td><td><button type="button" class="nb" aria-label="Corde 2, frappé" onClick="{{ o12 }}">{{ v12 }}</button></td></tr>
+<tr><th scope="row">3</th><td><button type="button" class="nb" aria-label="Corde 3, tiré" onClick="{{ o20 }}">{{ v20 }}</button></td><td><button type="button" class="nb" aria-label="Corde 3, poussé" onClick="{{ o21 }}">{{ v21 }}</button></td><td><button type="button" class="nb" aria-label="Corde 3, frappé" onClick="{{ o22 }}">{{ v22 }}</button></td></tr>
+<tr><th scope="row">4</th><td><button type="button" class="nb" aria-label="Corde 4, tiré" onClick="{{ o30 }}">{{ v30 }}</button></td><td><button type="button" class="nb" aria-label="Corde 4, poussé" onClick="{{ o31 }}">{{ v31 }}</button></td><td><button type="button" class="nb" aria-label="Corde 4, frappé" onClick="{{ o32 }}">{{ v32 }}</button></td></tr>
+<tr><th scope="row">5</th><td><button type="button" class="nb" aria-label="Corde 5, tiré" onClick="{{ o40 }}">{{ v40 }}</button></td><td><button type="button" class="nb" aria-label="Corde 5, poussé" onClick="{{ o41 }}">{{ v41 }}</button></td><td><button type="button" class="nb" aria-label="Corde 5, frappé" onClick="{{ o42 }}">{{ v42 }}</button></td></tr>
+</tbody>
+</table>
+<button type="button" class="f">Pré-remplir les notes d'après le nom</button>
+<sc-if value="{{ picking }}"><div style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; box-sizing: border-box; padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; background: #0d1015">
+<div style="display: flex; justify-content: space-between; align-items: center"><button type="button" class="f" onClick="{{ cancel }}">Annuler</button><h2 style="margin: 0; font-size: 17px">{{ cell }}</h2><button type="button" class="f" onClick="{{ ok }}" style="background: #1f4e86; color: #fff">OK</button></div>
+<div style="font-size: 14px; color: #939eac">Notes cochées : <b style="color: #c9d1dc">{{ summary }}</b></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; overflow-y: auto"><button type="button" role="checkbox" aria-checked="{{ a36 }}" class="{{ k36 }}" onClick="{{ t36 }}">{{ m36 }} Do1</button><button type="button" role="checkbox" aria-checked="{{ a37 }}" class="{{ k37 }}" onClick="{{ t37 }}">{{ m37 }} Do♯1</button><button type="button" role="checkbox" aria-checked="{{ a38 }}" class="{{ k38 }}" onClick="{{ t38 }}">{{ m38 }} Ré1</button><button type="button" role="checkbox" aria-checked="{{ a39 }}" class="{{ k39 }}" onClick="{{ t39 }}">{{ m39 }} Ré♯1</button><button type="button" role="checkbox" aria-checked="{{ a40 }}" class="{{ k40 }}" onClick="{{ t40 }}">{{ m40 }} Mi1</button><button type="button" role="checkbox" aria-checked="{{ a41 }}" class="{{ k41 }}" onClick="{{ t41 }}">{{ m41 }} Fa1</button><button type="button" role="checkbox" aria-checked="{{ a42 }}" class="{{ k42 }}" onClick="{{ t42 }}">{{ m42 }} Fa♯1</button><button type="button" role="checkbox" aria-checked="{{ a43 }}" class="{{ k43 }}" onClick="{{ t43 }}">{{ m43 }} Sol1</button><button type="button" role="checkbox" aria-checked="{{ a44 }}" class="{{ k44 }}" onClick="{{ t44 }}">{{ m44 }} Sol♯1</button><button type="button" role="checkbox" aria-checked="{{ a45 }}" class="{{ k45 }}" onClick="{{ t45 }}">{{ m45 }} La1</button><button type="button" role="checkbox" aria-checked="{{ a46 }}" class="{{ k46 }}" onClick="{{ t46 }}">{{ m46 }} La♯1</button><button type="button" role="checkbox" aria-checked="{{ a47 }}" class="{{ k47 }}" onClick="{{ t47 }}">{{ m47 }} Si1</button><button type="button" role="checkbox" aria-checked="{{ a48 }}" class="{{ k48 }}" onClick="{{ t48 }}">{{ m48 }} Do2</button><button type="button" role="checkbox" aria-checked="{{ a49 }}" class="{{ k49 }}" onClick="{{ t49 }}">{{ m49 }} Do♯2</button><button type="button" role="checkbox" aria-checked="{{ a50 }}" class="{{ k50 }}" onClick="{{ t50 }}">{{ m50 }} Ré2</button><button type="button" role="checkbox" aria-checked="{{ a51 }}" class="{{ k51 }}" onClick="{{ t51 }}">{{ m51 }} Ré♯2</button><button type="button" role="checkbox" aria-checked="{{ a52 }}" class="{{ k52 }}" onClick="{{ t52 }}">{{ m52 }} Mi2</button><button type="button" role="checkbox" aria-checked="{{ a53 }}" class="{{ k53 }}" onClick="{{ t53 }}">{{ m53 }} Fa2</button><button type="button" role="checkbox" aria-checked="{{ a54 }}" class="{{ k54 }}" onClick="{{ t54 }}">{{ m54 }} Fa♯2</button><button type="button" role="checkbox" aria-checked="{{ a55 }}" class="{{ k55 }}" onClick="{{ t55 }}">{{ m55 }} Sol2</button><button type="button" role="checkbox" aria-checked="{{ a56 }}" class="{{ k56 }}" onClick="{{ t56 }}">{{ m56 }} Sol♯2</button><button type="button" role="checkbox" aria-checked="{{ a57 }}" class="{{ k57 }}" onClick="{{ t57 }}">{{ m57 }} La2</button><button type="button" role="checkbox" aria-checked="{{ a58 }}" class="{{ k58 }}" onClick="{{ t58 }}">{{ m58 }} La♯2</button><button type="button" role="checkbox" aria-checked="{{ a59 }}" class="{{ k59 }}" onClick="{{ t59 }}">{{ m59 }} Si2</button><button type="button" role="checkbox" aria-checked="{{ a60 }}" class="{{ k60 }}" onClick="{{ t60 }}">{{ m60 }} Do3</button><button type="button" role="checkbox" aria-checked="{{ a61 }}" class="{{ k61 }}" onClick="{{ t61 }}">{{ m61 }} Do♯3</button><button type="button" role="checkbox" aria-checked="{{ a62 }}" class="{{ k62 }}" onClick="{{ t62 }}">{{ m62 }} Ré3</button><button type="button" role="checkbox" aria-checked="{{ a63 }}" class="{{ k63 }}" onClick="{{ t63 }}">{{ m63 }} Ré♯3</button><button type="button" role="checkbox" aria-checked="{{ a64 }}" class="{{ k64 }}" onClick="{{ t64 }}">{{ m64 }} Mi3</button><button type="button" role="checkbox" aria-checked="{{ a65 }}" class="{{ k65 }}" onClick="{{ t65 }}">{{ m65 }} Fa3</button><button type="button" role="checkbox" aria-checked="{{ a66 }}" class="{{ k66 }}" onClick="{{ t66 }}">{{ m66 }} Fa♯3</button><button type="button" role="checkbox" aria-checked="{{ a67 }}" class="{{ k67 }}" onClick="{{ t67 }}">{{ m67 }} Sol3</button><button type="button" role="checkbox" aria-checked="{{ a68 }}" class="{{ k68 }}" onClick="{{ t68 }}">{{ m68 }} Sol♯3</button><button type="button" role="checkbox" aria-checked="{{ a69 }}" class="{{ k69 }}" onClick="{{ t69 }}">{{ m69 }} La3</button><button type="button" role="checkbox" aria-checked="{{ a70 }}" class="{{ k70 }}" onClick="{{ t70 }}">{{ m70 }} La♯3</button><button type="button" role="checkbox" aria-checked="{{ a71 }}" class="{{ k71 }}" onClick="{{ t71 }}">{{ m71 }} Si3</button><button type="button" role="checkbox" aria-checked="{{ a72 }}" class="{{ k72 }}" onClick="{{ t72 }}">{{ m72 }} Do4</button><button type="button" role="checkbox" aria-checked="{{ a73 }}" class="{{ k73 }}" onClick="{{ t73 }}">{{ m73 }} Do♯4</button><button type="button" role="checkbox" aria-checked="{{ a74 }}" class="{{ k74 }}" onClick="{{ t74 }}">{{ m74 }} Ré4</button><button type="button" role="checkbox" aria-checked="{{ a75 }}" class="{{ k75 }}" onClick="{{ t75 }}">{{ m75 }} Ré♯4</button><button type="button" role="checkbox" aria-checked="{{ a76 }}" class="{{ k76 }}" onClick="{{ t76 }}">{{ m76 }} Mi4</button><button type="button" role="checkbox" aria-checked="{{ a77 }}" class="{{ k77 }}" onClick="{{ t77 }}">{{ m77 }} Fa4</button><button type="button" role="checkbox" aria-checked="{{ a78 }}" class="{{ k78 }}" onClick="{{ t78 }}">{{ m78 }} Fa♯4</button><button type="button" role="checkbox" aria-checked="{{ a79 }}" class="{{ k79 }}" onClick="{{ t79 }}">{{ m79 }} Sol4</button><button type="button" role="checkbox" aria-checked="{{ a80 }}" class="{{ k80 }}" onClick="{{ t80 }}">{{ m80 }} Sol♯4</button><button type="button" role="checkbox" aria-checked="{{ a81 }}" class="{{ k81 }}" onClick="{{ t81 }}">{{ m81 }} La4</button><button type="button" role="checkbox" aria-checked="{{ a82 }}" class="{{ k82 }}" onClick="{{ t82 }}">{{ m82 }} La♯4</button><button type="button" role="checkbox" aria-checked="{{ a83 }}" class="{{ k83 }}" onClick="{{ t83 }}">{{ m83 }} Si4</button><button type="button" role="checkbox" aria-checked="{{ a84 }}" class="{{ k84 }}" onClick="{{ t84 }}">{{ m84 }} Do5</button></div>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"chord":{"editor":null},"close":{"editor":null},"pick":{"editor":null},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { notes: {}, cell: null, draft: null, done: false };
+renderVals() {
+const all = { C: ['Do', [48, 52, 55, 60, 64]], F: ['Fa', [53, 57, 60, 65, 69]], G: ['Sol', [43, 50, 55, 59, 62]], Am: ['La m', [45, 52, 57, 60, 64]] };
+const id = this.props.chord || 'F';
+const names = ['Do', 'Do♯', 'Ré', 'Ré♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
+const dirs = ['tiré', 'poussé', 'frappé'];
+const label = (list) => list.length ? list.map((m) => names[m % 12] + (Math.floor(m / 12) - 2)).join(' ') : '—';
+const base = (c) => { const i = Number(c[0]); return id === 'F' && i === 0 ? [41, 53] : [all[id][1][i]]; };
+const get = (c) => this.state.notes[id + c] || base(c);
+const initial = !this.state.done && this.props.pick ? this.props.pick : null;
+const cell = this.state.cell || initial;
+const draft = this.state.draft || (cell ? get(cell) : []);
+const shut = () => this.setState({ cell: null, draft: null, done: true });
+const out = { id, name: all[id][0], close: this.props.close || (() => {}), picking: !!cell, summary: label(draft), cancel: shut,
+cell: cell ? 'Corde ' + (Number(cell[0]) + 1) + ', ' + dirs[Number(cell[1])] : '',
+ok: () => { this.setState({ notes: { ...this.state.notes, [id + cell]: draft } }); shut(); } };
+for (let i = 0; i < 5; i++) for (let k = 0; k < 3; k++) {
+const c = '' + i + k;
+out['v' + c] = label(get(c)) + ' ▾';
+out['o' + c] = () => this.setState({ cell: c, draft: get(c) });
+}
+for (let m = 36; m <= 84; m++) {
+const on = draft.includes(m);
+out['a' + m] = on ? 'true' : 'false'; out['k' + m] = on ? 'k on' : 'k'; out['m' + m] = on ? '☑' : '☐';
+out['t' + m] = () => this.setState({ cell, draft: (on ? draft.filter((x) => x !== m) : [...draft, m]).sort((x, y) => x - y) });
+}
+return out;
+}
+}
+</script>
+</body>
+</html>

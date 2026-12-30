@@ -1,0 +1,29 @@
+{
+  "format": "expresschord-settings",
+  "version": 1,
+  "midi": { "transport": "usb", "inputPort": "ExpressString", "outputPort": "ExpressString" },
+  "strings": [
+    { "string": 1, "channel": 1, "preset": "P5,C10/127,C7/80" },
+    { "string": 2, "channel": 2, "preset": "P5,C10/127,C7/80" },
+    { "string": 3, "channel": 3, "preset": "P5,C10/127,C7/80" },
+    { "string": 4, "channel": 4, "preset": "P5,C10/127,C7/80" },
+    { "string": 5, "channel": 5, "preset": "P5,C10/127,C7/80" }
+  ],
+  "sensors": [
+    { "sensor": "jack-1", "control": "flanger", "string": "all", "program": 25, "min": 0, "max": 127 },
+    { "sensor": "jack-2", "control": 2, "string": "all", "program": 25, "min": 0, "max": 127 },
+    { "sensor": "wrist-1", "control": 80, "string": 1, "program": 25, "min": 0, "max": 127 },
+    { "sensor": "wrist-2", "control": 81, "string": "all", "program": 25, "min": 0, "max": 127 }
+  ],
+  "chordNotation": "fr",
+  "key": "C",
+  "graphLayout": "original",
+  "useMyLibrary": false,
+  "theme": "dark",
+  "language": "fr",
+  "playControls": {
+    "joystickX": { "control": 1, "string": "all", "min": 0, "max": 127 },
+    "joystickY": { "control": 74, "string": "all", "min": 0, "max": 127 },
+    "pitchBend": { "message": "pitchbend", "string": "all", "min": -8192, "max": 8191, "returnTimeMs": 150 }
+  }
+}
