@@ -78,7 +78,7 @@ function defaults(){
  return {
  settings:{transport:'USB',strings:[1,2,3,4,5].map(i=>({channel:i,preset:'P5,C10/127,C7/80'})),
   sensors:[['Jack 1','flanger','all'],['Jack 2','2','all'],['Poignet 1','80','1'],['Poignet 2','81','all']].map(s=>({name:s[0],control:s[1],string:s[2],min:0,max:127})),
-  notation:'fr',key:'C',layout:'original',useLib:false,
+  notation:'fr',key:'C',layout:'dynamic',useLib:false,
   joyX:{control:1,string:'all'},joyY:{control:74,string:'all'},bend:{string:'all',ms:150}},
  library:[mk('C','Do',[48,52,55,60,64]),mk('F','Fa',F),mk('G','Sol',G),mk('Am','La m',Am)],
  song:{title:'Couplet - refrain en Do',startNode:'verse-1',
@@ -87,7 +87,7 @@ function defaults(){
   arcs:[a('verse-1','verse-2',COLORS[0]),a('verse-2','verse-3',COLORS[0]),a('verse-3','verse-1',COLORS[0]),a('chorus-1','chorus-2',COLORS[1]),a('chorus-2','chorus-1',COLORS[1]),a('verse-3','chorus-1',COLORS[2]),a('chorus-2','verse-1',COLORS[2])]},
  saved:[]};
 }
-const KEY='expresschord-demo-1';
+const KEY='expresschord-demo-2';
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.song)S=defaults();
@@ -129,7 +129,7 @@ function ask(title,text,ok,onOk,extra){dialog={title,text,ok,onOk,extra};render(
 /* ---------- rendu ---------- */
 function render(){
  const views={settings:viewSettings,library:viewLibrary,play:viewPlay};
- $('#app').innerHTML=`<div class="banner">Démonstration : sans MIDI ni son</div>${views[tab]()}
+ $('#app').innerHTML=`<div class="banner">Démonstration (version 2) : sans MIDI ni son</div>${views[tab]()}
  <nav>${[['settings','Paramètres'],['library','Bibliothèque'],['play','Jeu']].map(t=>`<button data-a="tab" data-v="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</nav>
  ${sheet?viewSheet():''}${dialog?viewDialog():''}`;
  if(tab==='play'){drawGraph();bindPads();}
